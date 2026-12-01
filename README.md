@@ -63,7 +63,8 @@ The deployment workflow sends runtime credentials to Cloudflare as encrypted Wor
 ## Updates
 
 The scheduled workflow runs every Sunday at 05:00 UTC across every installation. It skips repositories without a `.copier-answers.yaml` or
-`.copier-answers.yml` file and repositories that already have an open `copier-update-*` pull request.
+`.copier-answers.yml` file, repositories with pull requests turned off, and repositories that already have an open `copier-update-*` pull
+request.
 
 After signing in to the website, personal account owners and organization owners can request updates for:
 

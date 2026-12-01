@@ -60,6 +60,7 @@ def test_lists_installation_repositories():
                 "repositories": [
                     {"id": 1, "full_name": "owner/active", "default_branch": "trunk", "private": True},
                     {"id": 2, "full_name": "owner/archived", "default_branch": "main", "fork": True, "archived": True},
+                    {"id": 3, "full_name": "owner/no-pulls", "default_branch": "main", "has_pull_requests": False},
                 ]
             },
         )
@@ -69,6 +70,7 @@ def test_lists_installation_repositories():
     assert client.repositories("installation-token") == [
         Repository(id=1, full_name="owner/active", default_branch="trunk", private=True),
         Repository(id=2, full_name="owner/archived", default_branch="main", fork=True, archived=True),
+        Repository(id=3, full_name="owner/no-pulls", default_branch="main", pull_requests_enabled=False),
     ]
     assert session.requests[0][2]["headers"]["Authorization"] == "Bearer installation-token"
 
