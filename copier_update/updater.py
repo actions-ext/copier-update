@@ -108,6 +108,9 @@ class Updater:
         if repository.archived or repository.disabled:
             LOGGER.info("Skipping inactive repository %s", repository.full_name)
             return False
+        if not repository.pull_requests_enabled:
+            LOGGER.info("Skipping %s: pull requests are disabled", repository.full_name)
+            return False
 
         answers_file = self.client.copier_answers_file(repository, installation_token)
         if answers_file is None:

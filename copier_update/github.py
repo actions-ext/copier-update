@@ -22,6 +22,7 @@ class Repository:
     fork: bool = False
     archived: bool = False
     disabled: bool = False
+    pull_requests_enabled: bool = True
 
 
 @dataclass(frozen=True)
@@ -76,6 +77,7 @@ class GitHubAppClient:
                 fork=bool(item.get("fork", False)),
                 archived=bool(item.get("archived", False)),
                 disabled=bool(item.get("disabled", False)),
+                pull_requests_enabled=bool(item.get("has_pull_requests", True)),
             )
             for item in repositories
         ]

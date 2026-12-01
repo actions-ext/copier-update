@@ -96,14 +96,15 @@ def test_skips_inactive_unmanaged_and_open_repositories():
     fork = Repository(id=2, full_name="owner/fork", default_branch="main", fork=True)
     unmanaged = Repository(id=3, full_name="owner/unmanaged", default_branch="main")
     open_update = Repository(id=4, full_name="owner/open", default_branch="main")
-    client = FakeClient([archived, fork, unmanaged, open_update])
+    no_pulls = Repository(id=5, full_name="owner/no-pulls", default_branch="main", pull_requests_enabled=False)
+    client = FakeClient([archived, fork, unmanaged, open_update, no_pulls])
     client.answers.pop(unmanaged.full_name)
     client.open_updates.add(open_update.full_name)
     updater = RecordingUpdater(client)
 
     summary = updater.run()
 
-    assert (summary.checked, summary.updated, summary.skipped, summary.failed) == (4, 0, 4, 0)
+    assert (summary.checked, summary.updated, summary.skipped, summary.failed) == (5, 0, 5, 0)
     assert updater.updated == []
     assert client.token_requests == [(10, None)]
 
