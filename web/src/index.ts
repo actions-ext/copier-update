@@ -164,7 +164,10 @@ function installationForm(item: Installation, items: Repository[], csrf: string)
 async function dashboard(request: Request, env: Env): Promise<Response> {
   const activeSession = await session(request, env);
   if (!activeSession) {
-    return landingPage();
+    // "/" is also the signed-in dashboard, so a cached copy would hide it after the OAuth redirect.
+    const response = landingPage();
+    response.headers.set("Cache-Control", "no-store");
+    return response;
   }
   const [viewer, availableInstallations] = await Promise.all([
     user(activeSession.token),

@@ -131,6 +131,12 @@ describe("update requests", () => {
 });
 
 describe("sessions", () => {
+  it("does not cache the signed-out home page", async () => {
+    const response = await handleRequest(new Request(env.PUBLIC_URL), env);
+
+    expect(response.headers.get("Cache-Control")).toBe("no-store");
+  });
+
   it("requires the session CSRF token to sign out", async () => {
     const activeSession = await seal(
       { csrf: "csrf", expires: Date.now() + 60_000, token: "user-token" },
